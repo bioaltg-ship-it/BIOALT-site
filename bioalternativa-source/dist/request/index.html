@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#203c2d">
+  <title>Подготовить заявку | Биоальтернатива</title>
+  <meta name="description" content="Подготовка текста заявки на обработку.">
+  
+  <link rel="stylesheet" href="/site.css">
+  <script src="/request.js" defer></script>
+  <script src="/cookie-consent.js" defer></script>
+</head>
+<body class="interior">
+  <a class="skip" href="#content">Перейти к содержанию</a>
+  <header class="site-header">
+      <div class="container header-layout">
+        <a class="brand" href="/" aria-label="Биоальтернатива — главная">
+          <img src="/emblem.png" width="117" height="99" alt="Bio Альтернатива">
+          <span><span class="brand-script">ООО</span> <span class="brand-script">Д</span>ЕЗИНФЕКЦИОННЫЙ <span class="brand-script">Ц</span>ЕНТР<strong>«<span class="brand-script">Б</span>ИОАЛЬТЕРНАТИВА»</strong></span>
+        </a>
+        <nav aria-label="Основная навигация"><a href="/">Главная</a><a href="/services/">Услуги</a><a href="/haccp/">HACCP</a><a href="/experience/">Наш опыт</a><a href="/prices/">Стоимость</a><a href="/contacts/">Контакты</a></nav>
+      </div>
+    </header>
+  <main id="content">
+      <div class="inner-banner">
+        <div class="container banner-layout">
+          <div class="flower-stamp" role="img" aria-label="Бабочка на гербере"><img src="/butterfly.webp" alt=""></div>
+          <div><nav class="breadcrumbs" aria-label="Путь по сайту"><a href="/">Главная</a><span aria-current="page">Подготовить заявку</span></nav><h1>Подготовить заявку</h1><p>Заполните данные об объекте. Текст формируется в браузере, чтобы его можно было сохранить или отправить самостоятельно.</p></div>
+        </div>
+      </div>
+      <div class="container page-content"><form id="request-form" class="request-form">
+  <div class="field-grid">
+    <label>Вид обработки<select name="service" required><option value="">Выберите услугу</option><option value="disinfection">Дезинфекция</option><option value="pest-control">Дезинсекция</option><option value="rodent-control">Дератизация</option><option value="deodorization">Дезодорация</option><option value="gassing">Газация</option><option value="fumigation">Фумигация</option><option value="herbicide-treatment">Гербицидная обработка</option><option value="disinfection-supplies">Продажа дезинфекционных средств и оборудования</option><option value="bird-control">Деорнитизация</option><option value="unsure">Нужна консультация</option></select></label>
+    <label>Тип объекта<select name="property" required><option value="">Выберите объект</option><option>Квартира или дом</option><option>Офис или предприятие</option><option>Участок</option><option>Другой объект</option></select></label>
+    <label>Площадь, м²<input type="number" name="area" min="0.1" step="any" inputmode="decimal"></label>
+    <label>Район или адрес объекта<input name="location" maxlength="150"></label>
+  </div>
+  <label>Описание задачи<textarea name="details" rows="4" maxlength="1000"></textarea></label>
+  <button class="button primary" type="submit">Сформировать заявку</button>
+  <section id="request-result" hidden aria-labelledby="request-title">
+    <h2 id="request-title" tabindex="-1">Текст заявки</h2>
+    <label>Готовый текст<textarea id="request-text" rows="8" readonly></textarea></label>
+    <div class="result-actions"><button type="button" class="button secondary" id="copy-request">Скопировать текст</button>
+    <a class="button secondary" id="download-request" download="bioalternativa-zayavka.txt">Скачать текст</a></div>
+    <p id="request-status" role="status"></p>
+  </section>
+</form></div>
+    </main>
+  <footer class="site-footer"><div class="container footer-layout">
+    <a href="/">Биоальтернатива</a>
+    <span>ООО «Дезинфекционный центр Биоальтернатива»</span>
+    <a href="/contacts/">Контакты</a>
+  </div></footer>
+</body>
+</html>
