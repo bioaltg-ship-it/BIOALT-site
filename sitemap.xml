@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://sitemaps.org">
+  <url>
+    <loc>https://bioaltg-ship-it.github.io/</loc>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://bioaltg-ship-it.github.io/services/</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://bioaltg-ship-it.github.io/haccp/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bioaltg-ship-it.github.io/experience/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bioaltg-ship-it.github.io/prices/</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://bioaltg-ship-it.github.io/faq/</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bioaltg-ship-it.github.io/request/</loc>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://bioaltg-ship-it.github.io/contacts/</loc>
+    <priority>0.8</priority>
+  </url>
+</urlset>
+
