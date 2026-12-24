@@ -1,0 +1,43 @@
+name: Deploy Firebase Hosting
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+concurrency:
+  group: firebase-hosting-live
+  cancel-in-progress: false
+jobs:
+  deploy:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install Firebase CLI
+        run: npm install --global firebase-tools
+      - name: Prepare deployment files
+        run: |
+          mkdir -p "$RUNNER_TEMP/firebase-deploy"
+          git archive HEAD | tar -x -C "$RUNNER_TEMP/firebase-deploy"
+          cd "$RUNNER_TEMP/firebase-deploy"
+          python3 .github/scripts/bioalternativa-seo.py
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v3
+        with:
+          project_id: 'bioalternativa'
+          workload_identity_provider: 'projects/564817751749/locations/global/workloadIdentityPools/bioaltg-main-deploy/providers/github-main'
+          service_account: 'bioaltg-hosting-deployer@bioalternativa.iam.gserviceaccount.com'
+          create_credentials_file: true
+          export_environment_variables: true
+      - name: Deploy Firebase Hosting
+        run: |
+          cd "$RUNNER_TEMP/firebase-deploy"
+          firebase deploy --only hosting --project 'bioalternativa' --non-interactive
